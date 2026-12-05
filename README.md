@@ -64,7 +64,7 @@ docs/       游戏设置与窗口说明
 - 原修改器、Iced、MinHook、OpenSpeedy 等第三方的权利归原作者；详见 `licenses/`。
 ## 许可证
 
-本适配版新增修改按 MIT 许可证发布（见 `LICENSE`）。
+本适配版新增修改按 MIT 许可证发布（见 `LICENSE`；范围说明见 `LICENSE-SCOPE.md`）。
 
 MIT 仅覆盖本适配版的原创修改；原 AzerothTrainer、Iced、MinHook、OpenSpeedy 等第三方仍遵循各自作者/原包许可证，详见 `THIRD_PARTY_NOTICES.md` 和 `licenses/`。
 
