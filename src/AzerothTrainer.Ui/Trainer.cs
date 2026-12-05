@@ -272,22 +272,34 @@ internal sealed class Trainer
 
 	public void Launch()
 	{
-		if (Process.GetProcessesByName("AzerothSurvivors").Length != 0)
+		try
 		{
-			throw new InvalidOperationException("游戏已经在运行。请先关闭，或改用「附加游戏」。");
+			if (Process.GetProcessesByName("AzerothSurvivors").Length != 0)
+			{
+				this.Notice?.Invoke("游戏已经在运行，改为附加当前进程", Skin.Warn);
+				Attach();
+				return;
+			}
+			if (!File.Exists(ExePath))
+			{
+				this.Notice?.Invoke("找不到游戏 exe:\n" + ExePath, Skin.Cta);
+				return;
+			}
+			this.Notice?.Invoke("正在定位锚点并安装 0.148 捕获钩…", Skin.Warn);
+			int value = Session.Launch();
+			this.Notice?.Invoke($"已附加 pid={value} · 请在升级选牌时按 R 捕获玩家", Skin.Ok);
+			this.Changed?.Invoke();
 		}
-		if (!File.Exists(ExePath))
+		catch (Exception ex)
 		{
-			throw new InvalidOperationException("找不到游戏 exe:\n" + ExePath);
+			this.Notice?.Invoke("启动失败: " + ex.Message, Skin.Cta);
 		}
-		this.Notice?.Invoke("正在定位锚点并打补丁…", Skin.Warn);
-		int value = Session.Launch();
-		this.Notice?.Invoke($"已附加 pid={value} · 请在游戏内核对效果", Skin.Ok);
-		this.Changed?.Invoke();
 	}
 
 	public void Attach()
 	{
+		try
+		{
 		Speed.Disable();
 		Process[] processesByName = Process.GetProcessesByName("AzerothSurvivors");
 		if (processesByName.Length == 0)
@@ -338,6 +350,11 @@ internal sealed class Trainer
 		int num3 = LiveFeatures.Count((Feature f) => f.UnavailableReason.Length > 0);
 		this.Notice?.Invoke((num3 > 0) ? $"已附加 pid={num} · {num3} 项暂不可用" : $"已附加 pid={num} · 已应用当前设置", (num3 > 0) ? Skin.Warn : Skin.Ok);
 		this.Changed?.Invoke();
+		}
+		catch (Exception ex)
+		{
+			this.Notice?.Invoke("附加失败: " + ex.Message, Skin.Cta);
+		}
 	}
 
 	public void Tick()
@@ -438,3 +455,4 @@ internal sealed class Trainer
 		return "K:\\AzerothSurvivors\\AzerothSurvivors.exe";
 	}
 }
+

@@ -22,7 +22,7 @@
 
 ## 发布包
 
-- `dist/AzerothTrainer.exe`：自包含单文件，双击即可运行；SHA256 `B9D811AF24A628B6B9B1C6EB527E8DDF5D69A070670CD5A5060C7790FF0A8C90`
+- `dist/AzerothTrainer.exe`：自包含单文件，双击即可运行；SHA256 `D1D163FC7079652C77E1EBEF28DEDCB973E1BC9F7B8B22C51BC3D1C65B77359F`
 - `dist/AzerothSpeed64.dll`：原修改器倍速组件
 - `dist/使用说明_0.148临时版.md`：给使用者看的步骤
 
@@ -62,3 +62,13 @@ docs/       游戏设置与窗口说明
 - 游戏更新导致 SHA 变化后，本版会拒绝安装捕获钩。
 - 只备份修改器工程和发布包，不包含游戏本体（EXE/Data/MPQ）或用户存档。
 - 原修改器、Iced、MinHook、OpenSpeedy 等第三方的权利归原作者；详见 `licenses/`。
+## 许可证
+
+本适配版新增修改按 MIT 许可证发布（见 `LICENSE`）。
+
+MIT 仅覆盖本适配版的原创修改；原 AzerothTrainer、Iced、MinHook、OpenSpeedy 等第三方仍遵循各自作者/原包许可证，详见 `THIRD_PARTY_NOTICES.md` 和 `licenses/`。
+
+## 修复记录
+
+- 修复“启动游戏/附加游戏”异常直接弹 .NET 未处理异常的问题：现在会显示可读错误提示，不会直接崩溃。
+- 如果游戏已在运行，点“启动游戏”会自动改为附加当前进程。
