@@ -22,7 +22,7 @@
 
 ## 发布包
 
-- `dist/AzerothTrainer.exe`：自包含单文件，双击即可运行；SHA256 `D1D163FC7079652C77E1EBEF28DEDCB973E1BC9F7B8B22C51BC3D1C65B77359F`
+- `dist/AzerothTrainer.exe`：自包含单文件，双击即可运行；SHA256 `3F1F386466FFFC5BF8C7F751C4AD7369056925F2BD749F2332A6032A7F3490A5`
 - `dist/AzerothSpeed64.dll`：原修改器倍速组件
 - `dist/使用说明_0.148临时版.md`：给使用者看的步骤
 
@@ -69,6 +69,8 @@ docs/       游戏设置与窗口说明
 MIT 仅覆盖本适配版的原创修改；原 AzerothTrainer、Iced、MinHook、OpenSpeedy 等第三方仍遵循各自作者/原包许可证，详见 `THIRD_PARTY_NOTICES.md` 和 `licenses/`。
 
 ## 修复记录
+
+- 修复 `ConnPill.OnPaint` 反编译产生的非法元组强转：状态变为“已连接”触发重绘时会抛 `IndexOutOfRangeException`。
 
 - 修复“启动游戏/附加游戏”异常直接弹 .NET 未处理异常的问题：现在会显示可读错误提示，不会直接崩溃。
 - 如果游戏已在运行，点“启动游戏”会自动改为附加当前进程。

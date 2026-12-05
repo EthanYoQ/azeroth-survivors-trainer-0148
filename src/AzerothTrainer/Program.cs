@@ -1853,8 +1853,16 @@ internal static class Program
 		{
 			return (result15 != DesktopElevation.Result.Relaunched) ? 1 : 0;
 		}
-		ApplicationConfiguration.Initialize();
-		Application.Run(new MainForm());
+		InstallCrashHandlers();
+		try
+		{
+			ApplicationConfiguration.Initialize();
+			Application.Run(new MainForm());
+		}
+		catch (Exception ex)
+		{
+			LogCrash(ex);
+		}
 		return 0;
 		IL_3cdd:
 		Console.WriteLine((string?)value15);
@@ -1872,6 +1880,41 @@ internal static class Program
 			Feature feature7 = feats.First((Feature x) => x.Key == key);
 			feature7.Enabled = true;
 			feature7.Value = v;
+		}
+	}
+
+	private static void InstallCrashHandlers()
+	{
+		Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+		Application.ThreadException += delegate(object? sender, ThreadExceptionEventArgs e)
+		{
+			LogCrash(e.Exception);
+		};
+		AppDomain.CurrentDomain.UnhandledException += delegate(object? sender, UnhandledExceptionEventArgs e)
+		{
+			LogCrash(e.ExceptionObject as Exception);
+		};
+	}
+
+	private static void LogCrash(Exception? ex)
+	{
+		string text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "\r\n" + (ex?.ToString() ?? "unknown exception") + "\r\n";
+		string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AzerothTrainer", "last-crash.txt");
+		try
+		{
+			Directory.CreateDirectory(Path.GetDirectoryName(path));
+			File.WriteAllText(path, text, Encoding.UTF8);
+			File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "last-crash.txt"), text, Encoding.UTF8);
+		}
+		catch
+		{
+		}
+		try
+		{
+			MessageBox.Show("修改器发生异常，已写入日志：\n" + path + "\n\n" + (ex?.Message ?? "unknown"), "AzerothTrainer 异常", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
+		catch
+		{
 		}
 	}
 

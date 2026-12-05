@@ -76,16 +76,13 @@ internal class ConnPill : Ctl
 	{
 		Graphics graphics = e.Graphics;
 		graphics.Clear(Skin.NavBg);
-		object obj = _state switch
+		(Color item, Color item2, Color item3) = _state switch
 		{
 			ConnState.Online => (Skin.Ok, Skin.OkBg, Skin.OkLine), 
 			ConnState.Pending => (Skin.Warn, Skin.WarnBg, Skin.WarnLine), 
 			ConnState.Degraded => (Skin.Warn, Skin.WarnBg, Skin.WarnLine), 
 			_ => (Skin.Err, Skin.ErrBg, Skin.ErrLine), 
 		};
-		Color item = ((ValueTuple<Color, Color, Color>*)(&obj))->Item1;
-		Color item2 = ((ValueTuple<Color, Color, Color>*)(&obj))->Item2;
-		Color item3 = ((ValueTuple<Color, Color, Color>*)(&obj))->Item3;
 		Rectangle r = new Rectangle(0, 0, base.Width, base.Height);
 		Skin.FillRound(graphics, r, base.Height / 2, _hover ? Color.FromArgb(Math.Min(255, item2.R + 8), Math.Min(255, item2.G + 8), Math.Min(255, item2.B + 6)) : item2);
 		Skin.StrokeRound(graphics, r, base.Height / 2, item3);

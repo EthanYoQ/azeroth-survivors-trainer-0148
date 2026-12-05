@@ -245,12 +245,25 @@ internal sealed class MainForm : Form
 		};
 		_timer.Tick += delegate
 		{
-			mainForm._t.Tick();
-			if (loadSettings)
+			try
 			{
-				mainForm.RefreshAchievementSync();
+				mainForm._t.Tick();
+				if (loadSettings)
+				{
+					mainForm.RefreshAchievementSync();
+				}
+				mainForm._timer.Interval = mainForm._t.RefreshInterval;
 			}
-			mainForm._timer.Interval = mainForm._t.RefreshInterval;
+			catch (Exception ex)
+			{
+				try
+				{
+					mainForm._bar.SetLeft("界面刷新异常: " + ex.Message, Skin.Err);
+				}
+				catch
+				{
+				}
+			}
 		};
 		base.Resize += delegate
 		{
